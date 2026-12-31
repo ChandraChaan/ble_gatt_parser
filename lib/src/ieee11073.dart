@@ -45,7 +45,8 @@ double decodeFloat(int raw) {
 }
 
 // Dividing for negative exponents keeps values like 120.5 exact, where
-// multiplying by 0.1 would not.
+// multiplying by 0.1 would not. The power of ten is worked out as a double:
+// from 10 to the power of 19 on it no longer fits an int.
 double _scale(int mantissa, int exponent) => exponent >= 0
-    ? mantissa * math.pow(10, exponent).toDouble()
-    : mantissa / math.pow(10, -exponent);
+    ? mantissa * math.pow(10.0, exponent).toDouble()
+    : mantissa / math.pow(10.0, -exponent);

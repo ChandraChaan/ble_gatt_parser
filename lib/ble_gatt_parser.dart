@@ -5,6 +5,7 @@
 /// you received to [GattParser.parse].
 library;
 
+export 'src/att_error.dart';
 export 'src/byte_reader.dart' show GattFormatException;
 export 'src/characteristics.dart';
 export 'src/gatt_parser.dart';

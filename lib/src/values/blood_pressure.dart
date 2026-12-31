@@ -10,6 +10,9 @@ enum PulseRateRange {
 }
 
 /// Problems a blood pressure monitor noticed while measuring.
+///
+/// A flag that is not set means "no problem" only if the monitor can detect
+/// that problem. Its [BloodPressureFeature] tells which ones it can.
 final class BloodPressureStatus {
   const BloodPressureStatus(this.raw);
 
@@ -32,6 +35,70 @@ final class BloodPressureStatus {
       if (improperPosition) 'improperPosition',
     ];
     return 'BloodPressureStatus(${problems.join(', ')})';
+  }
+}
+
+/// Blood Pressure Feature (0x2A49), read from blood pressure monitors: which
+/// problems the monitor can detect while measuring, and what else it
+/// supports.
+///
+/// The value does not change during a connection, so reading it once after
+/// connecting is enough.
+final class BloodPressureFeature extends GattValue {
+  const BloodPressureFeature(this.raw);
+
+  factory BloodPressureFeature.parse(List<int> value) => BloodPressureFeature(
+        ByteReader(value, 'Blood Pressure Feature')
+            .uint16('blood pressure feature'),
+      );
+
+  /// The 16-bit Blood Pressure Feature field as sent by the monitor.
+  final int raw;
+
+  /// Goes with [BloodPressureStatus.bodyMovementDetected].
+  bool get bodyMovementDetection => _has(raw, 0x0001);
+
+  /// Goes with [BloodPressureStatus.cuffTooLoose].
+  bool get cuffFitDetection => _has(raw, 0x0002);
+
+  /// Goes with [BloodPressureStatus.irregularPulse].
+  bool get irregularPulseDetection => _has(raw, 0x0004);
+
+  /// Goes with [BloodPressureStatus.pulseRateRange].
+  bool get pulseRateRangeDetection => _has(raw, 0x0008);
+
+  /// Goes with [BloodPressureStatus.improperPosition].
+  bool get measurementPositionDetection => _has(raw, 0x0010);
+
+  /// Whether the monitor can stay paired with more than one phone or
+  /// computer.
+  bool get multipleBonds => _has(raw, 0x0020);
+
+  /// Whether the monitor protects its Blood Pressure Records with an
+  /// E2E-CRC, a checksum.
+  bool get e2eCrc => _has(raw, 0x0040);
+
+  /// Whether the monitor has the User Data Service.
+  bool get userDataService => _has(raw, 0x0080);
+
+  /// Whether the monitor reports Device Time and User Facing Time through
+  /// the Device Time Service.
+  bool get userFacingTime => _has(raw, 0x0100);
+
+  @override
+  String toString() {
+    final features = [
+      if (bodyMovementDetection) 'bodyMovementDetection',
+      if (cuffFitDetection) 'cuffFitDetection',
+      if (irregularPulseDetection) 'irregularPulseDetection',
+      if (pulseRateRangeDetection) 'pulseRateRangeDetection',
+      if (measurementPositionDetection) 'measurementPositionDetection',
+      if (multipleBonds) 'multipleBonds',
+      if (e2eCrc) 'e2eCrc',
+      if (userDataService) 'userDataService',
+      if (userFacingTime) 'userFacingTime',
+    ];
+    return 'BloodPressureFeature(${features.join(', ')})';
   }
 }
 

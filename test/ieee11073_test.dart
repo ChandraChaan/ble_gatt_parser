@@ -43,5 +43,20 @@ void main() {
       expect(decodeFloat(0x007FFFFE), double.infinity);
       expect(decodeFloat(0x00800002), double.negativeInfinity);
     });
+
+    test('decodes very large and very small powers of ten', () {
+      // 10 to the power of 19 and above does not fit a 64-bit integer.
+      expect(decodeFloat(0x12000005), 5e18);
+      expect(decodeFloat(0x13000005), 5e19);
+      expect(decodeFloat(0x14000005), 5e20);
+      expect(decodeFloat(0x14FFFFFB), -5e20);
+      expect(decodeFloat(0xEC000005), closeTo(5e-20, 1e-33));
+      // The largest and the smallest exponent the format has.
+      expect(decodeFloat(0x7F000001), closeTo(1e127, 1e113));
+      expect(decodeFloat(0x80000001), closeTo(1e-128, 1e-141));
+      // Zero stays zero, whatever its exponent.
+      expect(decodeFloat(0xC0000000), 0);
+      expect(decodeFloat(0x40000000), 0);
+    });
   });
 }

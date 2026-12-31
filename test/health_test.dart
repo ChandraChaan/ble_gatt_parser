@@ -141,6 +141,88 @@ void main() {
     });
   });
 
+  group('BloodPressureFeature', () {
+    test('reads the supported features', () {
+      // Bits 0, 2, 5 and 8.
+      final f = BloodPressureFeature.parse([0x25, 0x01]);
+      expect(f.raw, 0x0125);
+      expect(f.bodyMovementDetection, isTrue);
+      expect(f.irregularPulseDetection, isTrue);
+      expect(f.multipleBonds, isTrue);
+      expect(f.userFacingTime, isTrue);
+      expect(f.cuffFitDetection, isFalse);
+      expect(f.pulseRateRangeDetection, isFalse);
+      expect(f.measurementPositionDetection, isFalse);
+      expect(f.e2eCrc, isFalse);
+      expect(f.userDataService, isFalse);
+      expect(
+        f.toString(),
+        'BloodPressureFeature(bodyMovementDetection, '
+        'irregularPulseDetection, multipleBonds, userFacingTime)',
+      );
+    });
+
+    final getters = <bool Function(BloodPressureFeature)>[
+      (f) => f.bodyMovementDetection,
+      (f) => f.cuffFitDetection,
+      (f) => f.irregularPulseDetection,
+      (f) => f.pulseRateRangeDetection,
+      (f) => f.measurementPositionDetection,
+      (f) => f.multipleBonds,
+      (f) => f.e2eCrc,
+      (f) => f.userDataService,
+      (f) => f.userFacingTime,
+    ];
+
+    test('reads each feature bit', () {
+      for (var bit = 0; bit < getters.length; bit++) {
+        for (var other = 0; other < getters.length; other++) {
+          expect(
+            getters[other](BloodPressureFeature(1 << bit)),
+            other == bit,
+            reason: 'bit $bit, getter $other',
+          );
+        }
+      }
+    });
+
+    test('gives the reserved bits no meaning', () {
+      final f = BloodPressureFeature.parse([0x00, 0xFE]);
+      expect(f.raw, 0xFE00);
+      for (final getter in getters) {
+        expect(getter(f), isFalse);
+      }
+      expect(f.toString(), 'BloodPressureFeature()');
+    });
+
+    test('names every feature when all are supported', () {
+      expect(
+        BloodPressureFeature.parse([0xFF, 0x01]).toString(),
+        'BloodPressureFeature(bodyMovementDetection, cuffFitDetection, '
+        'irregularPulseDetection, pulseRateRangeDetection, '
+        'measurementPositionDetection, multipleBonds, e2eCrc, '
+        'userDataService, userFacingTime)',
+      );
+    });
+
+    test('is parsed by UUID and throws when too short', () {
+      expect(
+        GattParser.supports(GattCharacteristics.bloodPressureFeature),
+        isTrue,
+      );
+      expect(
+        GattParser.parse('2a49', [0x00, 0x00]),
+        isA<BloodPressureFeature>(),
+      );
+      expect(
+        GattParser.parse('00002a49-0000-1000-8000-00805f9b34fb', [0x3F, 0x00]),
+        isA<BloodPressureFeature>().having((f) => f.raw, 'raw', 0x003F),
+      );
+      expect(() => BloodPressureFeature.parse([0x25]), throwsFormatException);
+      expect(GattParser.tryParse('2a49', const []), isNull);
+    });
+  });
+
   group('WeightMeasurement', () {
     test('reads kilograms', () {
       final w = WeightMeasurement.parse([0x00, 0xB0, 0x36]);
