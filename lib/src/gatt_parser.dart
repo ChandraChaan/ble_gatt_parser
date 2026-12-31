@@ -53,6 +53,8 @@ abstract final class GattParser {
         BloodPressureMeasurement.parse(v),
     GattCharacteristics.intermediateCuffPressure: (_, v) =>
         BloodPressureMeasurement.parse(v),
+    GattCharacteristics.bloodPressureFeature: (_, v) =>
+        BloodPressureFeature.parse(v),
     GattCharacteristics.weightMeasurement: (_, v) => WeightMeasurement.parse(v),
     GattCharacteristics.glucoseMeasurement: (_, v) =>
         GlucoseMeasurement.parse(v),

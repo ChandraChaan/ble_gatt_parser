@@ -33,6 +33,7 @@ final value = GattParser.parse('2a37', [0x16, 0x50, 0x00, 0x04, 0x80, 0x03]);
 | Body Sensor Location | `2A38` | Heart-rate sensors | `BodySensorLocation` |
 | Blood Pressure Measurement | `2A35` | BP monitors | `BloodPressureMeasurement` (systolic, diastolic, MAP, pulse, status flags) |
 | Intermediate Cuff Pressure | `2A36` | BP monitors | `BloodPressureMeasurement` |
+| Blood Pressure Feature | `2A49` | BP monitors | `BloodPressureFeature` (which problems the monitor can detect) |
 | Temperature Measurement | `2A1C` | Thermometers | `TemperatureMeasurement` (°C/°F, body site) |
 | Intermediate Temperature | `2A1E` | Thermometers | `TemperatureMeasurement` |
 | Weight Measurement | `2A9D` | Smart scales | `WeightMeasurement` (kg/lb, BMI, height, user) |
