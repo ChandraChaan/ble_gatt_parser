@@ -56,6 +56,13 @@ abstract final class GattParser {
     GattCharacteristics.weightMeasurement: (_, v) => WeightMeasurement.parse(v),
     GattCharacteristics.glucoseMeasurement: (_, v) =>
         GlucoseMeasurement.parse(v),
+    GattCharacteristics.glucoseMeasurementContext: (_, v) =>
+        GlucoseMeasurementContext.parse(v),
+    GattCharacteristics.glucoseFeature: (_, v) => GlucoseFeature.parse(v),
+    GattCharacteristics.recordAccessControlPoint: (_, v) =>
+        RecordAccessControlPoint.parse(v),
+    GattCharacteristics.currentTime: (_, v) => CurrentTime.parse(v),
+    GattCharacteristics.dateTime: (_, v) => GattDateTime.parse(v),
     GattCharacteristics.plxContinuousMeasurement: (_, v) =>
         PlxContinuousMeasurement.parse(v),
     GattCharacteristics.plxSpotCheckMeasurement: (_, v) =>

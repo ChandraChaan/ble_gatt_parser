@@ -1,6 +1,7 @@
 /// 16-bit UUIDs of the Bluetooth SIG characteristics this package parses.
 abstract final class GattCharacteristics {
   static const deviceName = 0x2A00;
+  static const dateTime = 0x2A08;
   static const glucoseMeasurement = 0x2A18;
   static const batteryLevel = 0x2A19;
   static const temperatureMeasurement = 0x2A1C;
@@ -11,10 +12,14 @@ abstract final class GattCharacteristics {
   static const hardwareRevision = 0x2A27;
   static const softwareRevision = 0x2A28;
   static const manufacturerName = 0x2A29;
+  static const currentTime = 0x2A2B;
+  static const glucoseMeasurementContext = 0x2A34;
   static const bloodPressureMeasurement = 0x2A35;
   static const intermediateCuffPressure = 0x2A36;
   static const heartRateMeasurement = 0x2A37;
   static const bodySensorLocation = 0x2A38;
+  static const glucoseFeature = 0x2A51;
+  static const recordAccessControlPoint = 0x2A52;
   static const rscMeasurement = 0x2A53;
   static const cscMeasurement = 0x2A5B;
   static const plxSpotCheckMeasurement = 0x2A5E;

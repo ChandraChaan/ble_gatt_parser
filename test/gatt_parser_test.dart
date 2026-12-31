@@ -79,7 +79,7 @@ void main() {
       expect(GattParser.supports('2a37'), isTrue);
       expect(
           GattParser.supports(GattCharacteristics.weightMeasurement), isTrue);
-      expect(GattParser.supports('2a34'), isFalse);
+      expect(GattParser.supports('2a4d'), isFalse);
       expect(
         GattParser.supports('6e400003-b5a3-f393-e0a9-e50e24dcca9e'),
         isFalse,
@@ -87,11 +87,11 @@ void main() {
     });
 
     test('parse throws for unsupported characteristics', () {
-      expect(() => GattParser.parse('2a34', [0]), throwsArgumentError);
+      expect(() => GattParser.parse('2a4d', [0]), throwsArgumentError);
     });
 
     test('tryParse returns null instead of throwing', () {
-      expect(GattParser.tryParse('2a34', [0]), isNull);
+      expect(GattParser.tryParse('2a4d', [0]), isNull);
       expect(GattParser.tryParse('2a37', []), isNull);
       expect(GattParser.tryParse('2a37', [0x00, 0x48]), isNotNull);
     });
